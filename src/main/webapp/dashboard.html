@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Leave Management System</title>
+    <link rel="stylesheet" href="/Employee-Leave-Management-System/css/leave.css">
+</head>
+<body>
+<nav class="navbar">
+    <div class="nav-brand">
+        <a href="/Employee-Leave-Management-System/dashboard.html">Leave Management System</a>
+    </div>
+    <div class="nav-menu">
+        <span id="userDisplay"></span>
+        <button onclick="location.href='/Employee-Leave-Management-System/apply-leave.html'" class="btn-primary">Apply Leave</button>
+        <button onclick="location.href='/Employee-Leave-Management-System/leave-status.html'" class="btn-secondary">Leave Status</button>
+        <button onclick="logout()" class="btn-logout">Logout</button>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="dashboard">
+        <div class="welcome-section">
+            <h1>Welcome, <span id="userName"></span>!</h1>
+            <p>Role: <span id="userRole"></span> | Department: <span id="userDept"></span> | Employee ID: <span id="userEmpId"></span></p>
+        </div>
+
+        <div class="stats-container">
+            <div class="stat-card">
+                <h3>Total Leaves</h3>
+                <p class="stat-value" id="totalLeaves">20</p>
+            </div>
+            <div class="stat-card">
+                <h3>Remaining Leaves</h3>
+                <p class="stat-value" id="remainingLeaves">20</p>
+            </div>
+            <div class="stat-card">
+                <h3>Approved Leaves</h3>
+                <p class="stat-value" id="approvedLeaves">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Pending Leaves</h3>
+                <p class="stat-value" id="pendingLeaves">0</p>
+            </div>
+        </div>
+
+        <div class="recent-section">
+            <h2>Recent Leave Applications</h2>
+            <table class="data-table">
+                <thead>
+                <tr>
+                    <th>Leave Type</th>
+                    <th>From Date</th>
+                    <th>To Date</th>
+                    <th>Days</th>
+                    <th>Status</th>
+                    <th>Applied On</th>
+                </tr>
+                </thead>
+                <tbody id="recentLeavesTable">
+                <tr><td colspan="6" class="text-center">Loading...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script src="/Employee-Leave-Management-System/js/leave.js"></script>
+</body>
+</html>

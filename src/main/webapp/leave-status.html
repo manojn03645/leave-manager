@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leave Status - Leave Management System</title>
+    <link rel="stylesheet" href="/Employee-Leave-Management-System/css/leave.css">
+</head>
+<body>
+<nav class="navbar">
+    <div class="nav-brand">
+        <a href="/Employee-Leave-Management-System/dashboard.html">Leave Management System</a>
+    </div>
+    <div class="nav-menu">
+        <span id="userDisplay"></span>
+        <button onclick="location.href='/Employee-Leave-Management-System/dashboard.html'" class="btn-secondary">Dashboard</button>
+        <button onclick="location.href='/Employee-Leave-Management-System/apply-leave.html'" class="btn-primary">Apply Leave</button>
+        <button onclick="logout()" class="btn-logout">Logout</button>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="page-container">
+        <h2 class="page-title">My Leave Applications</h2>
+
+        <div class="filter-section">
+            <button class="filter-btn active" onclick="filterLeaves('all')">All</button>
+            <button class="filter-btn" onclick="filterLeaves('PENDING')">Pending</button>
+            <button class="filter-btn" onclick="filterLeaves('APPROVED')">Approved</button>
+            <button class="filter-btn" onclick="filterLeaves('REJECTED')">Rejected</button>
+        </div>
+
+        <div class="table-responsive">
+            <table class="leave-table">
+                <thead>
+                <tr>
+                    <th>Leave Type</th>
+                    <th>From Date</th>
+                    <th>To Date</th>
+                    <th>Days</th>
+                    <th>Reason</th>
+                    <th>Status</th>
+                    <th>Applied On</th>
+                    <th>Comments</th>
+                    <th>Action</th>
+                </tr>
+                </thead>
+                <tbody id="leaveTableBody">
+                <tr>
+                    <td colspan="9" class="text-center">Loading...</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script src="/Employee-Leave-Management-System/js/leave.js"></script>
+</body>
+</html>

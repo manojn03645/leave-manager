@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Leave Management System</title>
+    <link rel="stylesheet" href="/Employee-Leave-Management-System/css/leave.css">
+</head>
+<body>
+<div class="container">
+    <div class="register-container">
+        <h2>Employee Registration</h2>
+        <div id="registerMessage" class="message"></div>
+
+        <form id="registerForm">
+            <div class="form-group">
+                <label for="regName">Full Name:</label>
+                <input type="text" id="regName" name="name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="regEmail">Email:</label>
+                <input type="email" id="regEmail" name="email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="regPassword">Password:</label>
+                <input type="password" id="regPassword" name="password" required>
+            </div>
+
+            <div class="form-group">
+                <label for="regDepartment">Department:</label>
+                <input type="text" id="regDepartment" name="department" required>
+            </div>
+
+            <div class="form-group">
+                <label for="regDesignation">Designation:</label>
+                <input type="text" id="regDesignation" name="designation" required>
+            </div>
+
+            <div class="form-group">
+                <label for="regJoiningDate">Joining Date:</label>
+                <input type="date" id="regJoiningDate" name="joiningDate" required>
+            </div>
+
+            <button type="submit" class="btn-primary">Register</button>
+        </form>
+
+        <p class="text-center">
+            Already have an account? <a href="/Employee-Leave-Management-System/login.html">Login here</a>
+        </p>
+        <p class="text-center">
+            <a href="/Employee-Leave-Management-System/index.html">← Back to Home</a>
+        </p>
+    </div>
+</div>
+
+<script src="/Employee-Leave-Management-System/js/leave.js"></script>
+</body>
+</html>

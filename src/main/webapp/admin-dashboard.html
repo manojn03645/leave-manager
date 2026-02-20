@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Leave Management System</title>
+    <link rel="stylesheet" href="/Employee-Leave-Management-System/css/leave.css">
+</head>
+<body>
+<nav class="navbar">
+    <div class="nav-brand">
+        <a href="/Employee-Leave-Management-System/admin-dashboard.html">Admin Dashboard</a>
+    </div>
+    <div class="nav-menu">
+        <span id="userDisplay"></span>
+        <button onclick="location.href='/Employee-Leave-Management-System/admin-dashboard.html'" class="btn-primary">Dashboard</button>
+        <button onclick="location.href='/Employee-Leave-Management-System/admin-employees.html'" class="btn-secondary">Employees</button>
+        <button onclick="location.href='/Employee-Leave-Management-System/admin-leaves.html'" class="btn-secondary">Leaves</button>
+        <button onclick="logout()" class="btn-logout">Logout</button>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="dashboard">
+        <div class="welcome-section">
+            <h1>Admin Dashboard</h1>
+            <p>Welcome, <span id="userName"></span> (Administrator)</p>
+        </div>
+
+        <div class="stats-container">
+            <div class="stat-card">
+                <h3>Total Employees</h3>
+                <p class="stat-value" id="totalEmployees">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Total Leaves</h3>
+                <p class="stat-value" id="totalLeaves">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Pending Leaves</h3>
+                <p class="stat-value" id="pendingLeaves">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Approved Leaves</h3>
+                <p class="stat-value" id="approvedLeaves">0</p>
+            </div>
+        </div>
+
+        <div class="action-buttons">
+            <button onclick="location.href='/Employee-Leave-Management-System/admin-employees.html'" class="btn-primary">Manage Employees</button>
+            <button onclick="location.href='/Employee-Leave-Management-System/admin-leaves.html'" class="btn-secondary">Manage Leave Requests</button>
+        </div>
+    </div>
+</div>
+
+<script src="/Employee-Leave-Management-System/js/leave.js"></script>
+</body>
+</html>

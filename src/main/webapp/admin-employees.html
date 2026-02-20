@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Employees - Leave Management System</title>
+    <link rel="stylesheet" href="/Employee-Leave-Management-System/css/leave.css">
+</head>
+<body>
+<nav class="navbar">
+    <div class="nav-brand">
+        <a href="/Employee-Leave-Management-System/admin-dashboard.html">Admin Dashboard</a>
+    </div>
+    <div class="nav-menu">
+        <span id="userDisplay"></span>
+        <button onclick="location.href='/Employee-Leave-Management-System/admin-dashboard.html'" class="btn-secondary">Dashboard</button>
+        <button onclick="location.href='/Employee-Leave-Management-System/admin-employees.html'" class="btn-primary">Employees</button>
+        <button onclick="location.href='/Employee-Leave-Management-System/admin-leaves.html'" class="btn-secondary">Leaves</button>
+        <button onclick="logout()" class="btn-logout">Logout</button>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="management-container">
+        <div class="header-actions">
+            <h2>Manage Employees</h2>
+            <button onclick="location.href='/Employee-Leave-Management-System/register.html'" class="btn-success">+ Add New Employee</button>
+        </div>
+
+        <div class="search-filter">
+            <input type="text" id="searchEmployee" placeholder="Search by name, email or department..." onkeyup="searchEmployees()">
+            <select id="filterRole" onchange="filterEmployees()">
+                <option value="">All Roles</option>
+                <option value="ADMIN">Admin</option>
+                <option value="MANAGER">Manager</option>
+                <option value="EMPLOYEE">Employee</option>
+            </select>
+        </div>
+
+        <table class="data-table">
+            <thead>
+            <tr>
+                <th>Employee ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Department</th>
+                <th>Designation</th>
+                <th>Role</th>
+                <th>Total Leaves</th>
+                <th>Remaining</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody id="employeesTableBody">
+            <tr><td colspan="9" class="text-center">Loading employees...</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Edit Employee Modal -->
+<div id="editEmployeeModal" class="modal" style="display: none;">
+    <div class="modal-content">
+        <span class="close" onclick="closeEditModal()">&times;</span>
+        <h3>Edit Employee</h3>
+        <form id="editEmployeeForm">
+            <input type="hidden" id="editEmployeeId">
+            <div class="form-group">
+                <label>Name:</label>
+                <input type="text" id="editName" required>
+            </div>
+            <div class="form-group">
+                <label>Email:</label>
+                <input type="email" id="editEmail" required>
+            </div>
+            <div class="form-group">
+                <label>Department:</label>
+                <input type="text" id="editDepartment" required>
+            </div>
+            <div class="form-group">
+                <label>Designation:</label>
+                <input type="text" id="editDesignation" required>
+            </div>
+            <div class="form-group">
+                <label>Role:</label>
+                <select id="editRole" required>
+                    <option value="EMPLOYEE">Employee</option>
+                    <option value="MANAGER">Manager</option>
+                    <option value="ADMIN">Admin</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Total Leaves:</label>
+                <input type="number" id="editTotalLeaves" min="0" required>
+            </div>
+            <div class="form-group">
+                <label>Remaining Leaves:</label>
+                <input type="number" id="editRemainingLeaves" min="0" required>
+            </div>
+            <div class="form-actions">
+                <button type="submit" class="btn-primary">Update Employee</button>
+                <button type="button" onclick="closeEditModal()" class="btn-secondary">Cancel</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="/Employee-Leave-Management-System/js/leave.js"></script>
+</body>
+</html>

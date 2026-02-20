@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Leaves - Leave Management System</title>
+    <link rel="stylesheet" href="/Employee-Leave-Management-System/css/leave.css">
+</head>
+<body>
+<nav class="navbar">
+    <div class="nav-brand">
+        <a href="/Employee-Leave-Management-System/admin-dashboard.html">Admin Dashboard</a>
+    </div>
+    <div class="nav-menu">
+        <span id="userDisplay"></span>
+        <button onclick="location.href='/Employee-Leave-Management-System/admin-dashboard.html'" class="btn-secondary">Dashboard</button>
+        <button onclick="location.href='/Employee-Leave-Management-System/admin-employees.html'" class="btn-secondary">Employees</button>
+        <button onclick="location.href='/Employee-Leave-Management-System/admin-leaves.html'" class="btn-primary">Leaves</button>
+        <button onclick="logout()" class="btn-logout">Logout</button>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="management-container">
+        <h2>Manage Leave Requests</h2>
+
+        <div class="filter-tabs">
+            <button class="filter-btn active" onclick="filterAdminLeaves('all')">All</button>
+            <button class="filter-btn" onclick="filterAdminLeaves('PENDING')">Pending</button>
+            <button class="filter-btn" onclick="filterAdminLeaves('APPROVED')">Approved</button>
+            <button class="filter-btn" onclick="filterAdminLeaves('REJECTED')">Rejected</button>
+        </div>
+
+        <div class="search-filter">
+            <input type="text" id="searchLeave" placeholder="Search by employee name..." onkeyup="searchLeaves()">
+        </div>
+
+        <table class="data-table">
+            <thead>
+            <tr>
+                <th>Employee</th>
+                <th>Leave Type</th>
+                <th>From Date</th>
+                <th>To Date</th>
+                <th>Days</th>
+                <th>Reason</th>
+                <th>Status</th>
+                <th>Applied On</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody id="adminLeavesTableBody">
+            <tr><td colspan="9" class="text-center">Loading leave requests...</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Leave Action Modal -->
+<div id="leaveActionModal" class="modal" style="display: none;">
+    <div class="modal-content">
+        <span class="close" onclick="closeLeaveModal()">&times;</span>
+        <h3 id="modalTitle">Process Leave Request</h3>
+        <div class="leave-details" id="leaveDetails"></div>
+        <form id="leaveActionForm">
+            <input type="hidden" id="actionLeaveId">
+            <input type="hidden" id="actionType">
+            <div class="form-group">
+                <label for="comments">Comments (Optional):</label>
+                <textarea id="comments" rows="3" placeholder="Add your comments here..."></textarea>
+            </div>
+            <div class="form-actions">
+                <button type="submit" id="actionButton" class="btn-primary">Submit</button>
+                <button type="button" onclick="closeLeaveModal()" class="btn-secondary">Cancel</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="/Employee-Leave-Management-System/js/leave.js"></script>
+</body>
+</html>
