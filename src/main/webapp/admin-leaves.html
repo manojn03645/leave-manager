@@ -4,18 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Manage Leaves - Leave Management System</title>
-    <link rel="stylesheet" href="/Employee-Leave-Management-System/css/leave.css">
+    <link rel="stylesheet" href="css/leave.css">
 </head>
 <body>
 <nav class="navbar">
     <div class="nav-brand">
-        <a href="/Employee-Leave-Management-System/admin-dashboard.html">Admin Dashboard</a>
+        <a href="admin-dashboard.html">Admin Dashboard</a>
     </div>
     <div class="nav-menu">
         <span id="userDisplay"></span>
-        <button onclick="location.href='/Employee-Leave-Management-System/admin-dashboard.html'" class="btn-secondary">Dashboard</button>
-        <button onclick="location.href='/Employee-Leave-Management-System/admin-employees.html'" class="btn-secondary">Employees</button>
-        <button onclick="location.href='/Employee-Leave-Management-System/admin-leaves.html'" class="btn-primary">Leaves</button>
+        <button onclick="location.href='admin-dashboard.html'" class="btn-secondary">Dashboard</button>
+        <button onclick="location.href='admin-employees.html'" class="btn-secondary">Employees</button>
+        <button onclick="location.href='admin-leaves.html'" class="btn-primary">Leaves</button>
         <button onclick="logout()" class="btn-logout">Logout</button>
     </div>
 </nav>
@@ -25,10 +25,10 @@
         <h2>Manage Leave Requests</h2>
 
         <div class="filter-tabs">
-            <button class="filter-btn active" onclick="filterAdminLeaves('all')">All</button>
-            <button class="filter-btn" onclick="filterAdminLeaves('PENDING')">Pending</button>
-            <button class="filter-btn" onclick="filterAdminLeaves('APPROVED')">Approved</button>
-            <button class="filter-btn" onclick="filterAdminLeaves('REJECTED')">Rejected</button>
+            <button class="filter-btn active" onclick="filterAdminLeaves('all', event)">All</button>
+            <button class="filter-btn" onclick="filterAdminLeaves('PENDING', event)">Pending</button>
+            <button class="filter-btn" onclick="filterAdminLeaves('APPROVED', event)">Approved</button>
+            <button class="filter-btn" onclick="filterAdminLeaves('REJECTED', event)">Rejected</button>
         </div>
 
         <div class="search-filter">
@@ -77,6 +77,6 @@
     </div>
 </div>
 
-<script src="/Employee-Leave-Management-System/js/leave.js"></script>
+<script src="js/leave.js"></script>
 </body>
 </html>

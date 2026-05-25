@@ -1,5 +1,5 @@
-// Define API base URL
-const API_BASE_URL = '/Employee-Leave-Management-System/api';
+// Define API base URL (relative path — works regardless of deployment context)
+const API_BASE_URL = 'api';
 
 // Check authentication on page load
 document.addEventListener('DOMContentLoaded', function() {
@@ -26,7 +26,7 @@ function checkAuthentication() {
         .then(response => response.json())
         .then(data => {
             if (!data.authenticated) {
-                window.location.href = '/Employee-Leave-Management-System/login.html';
+                window.location.href = 'login.html';
             } else {
                 updateUserInfo(data.employee);
                 loadPageData();
@@ -34,7 +34,7 @@ function checkAuthentication() {
         })
         .catch(error => {
             console.error('Error checking session:', error);
-            window.location.href = '/Employee-Leave-Management-System/login.html';
+            window.location.href = 'login.html';
         });
 }
 
@@ -53,28 +53,29 @@ function checkSession() {
 // Redirect based on user role
 function redirectBasedOnRole(employee) {
     if (employee.role === 'ADMIN') {
-        window.location.href = '/Employee-Leave-Management-System/admin-dashboard.html';
+        window.location.href = 'admin-dashboard.html';
     } else {
-        window.location.href = '/Employee-Leave-Management-System/dashboard.html';
+        window.location.href = 'dashboard.html';
     }
 }
 
 // Load page data based on current page
+// NOTE: admin-dashboard.html must be checked BEFORE dashboard.html to avoid false match
 function loadPageData() {
     const path = window.location.pathname;
 
-    if (path.includes('dashboard.html')) {
-        loadDashboardData();
-    } else if (path.includes('leave-status.html')) {
-        loadLeaveStatus();
-    } else if (path.includes('apply-leave.html')) {
-        loadLeaveBalance();
-    } else if (path.includes('admin-dashboard.html')) {
+    if (path.includes('admin-dashboard.html')) {
         loadAdminDashboard();
     } else if (path.includes('admin-employees.html')) {
         loadAllEmployees();
     } else if (path.includes('admin-leaves.html')) {
         loadAllLeaves();
+    } else if (path.includes('dashboard.html')) {
+        loadDashboardData();
+    } else if (path.includes('leave-status.html')) {
+        loadLeaveStatus();
+    } else if (path.includes('apply-leave.html')) {
+        loadLeaveBalance();
     }
 }
 
@@ -82,7 +83,7 @@ function loadPageData() {
 function updateUserInfo(employee) {
     const userDisplay = document.getElementById('userDisplay');
     if (userDisplay) {
-        userDisplay.textContent = `${employee.name} (${employee.employeeId})`;
+        userDisplay.textContent = employee.name + ' (' + employee.employeeId + ')';
     }
 
     const userName = document.getElementById('userName');
@@ -151,7 +152,7 @@ if (document.getElementById('registerForm')) {
                 if (data.success) {
                     showMessage('Registration successful! Please login.', 'success', 'registerMessage');
                     setTimeout(() => {
-                        window.location.href = '/Employee-Leave-Management-System/login.html';
+                        window.location.href = 'login.html';
                     }, 2000);
                 } else {
                     showMessage(data.message, 'error', 'registerMessage');
@@ -166,18 +167,16 @@ if (document.getElementById('registerForm')) {
 
 // Load dashboard data
 function loadDashboardData() {
-    // Load statistics
     fetch(API_BASE_URL + '/leaves/statistics')
         .then(response => response.json())
         .then(data => {
             document.getElementById('totalLeaves').textContent = data.totalLeaves || 20;
             document.getElementById('remainingLeaves').textContent = data.remainingLeaves || 20;
-            document.getElementById('approvedLeaves').textContent = data.statistics?.approved || 0;
-            document.getElementById('pendingLeaves').textContent = data.statistics?.pending || 0;
+            document.getElementById('approvedLeaves').textContent = (data.statistics && data.statistics.approved) || 0;
+            document.getElementById('pendingLeaves').textContent = (data.statistics && data.statistics.pending) || 0;
         })
         .catch(error => console.error('Error loading statistics:', error));
 
-    // Load recent leaves
     fetch(API_BASE_URL + '/leaves/my-leaves')
         .then(response => response.json())
         .then(leaves => {
@@ -245,10 +244,14 @@ function displayLeaves(leaves) {
 }
 
 // Filter leaves on status page
-function filterLeaves(status) {
+function filterLeaves(status, event) {
     const btns = document.querySelectorAll('.filter-btn');
     btns.forEach(btn => btn.classList.remove('active'));
-    event.target.classList.add('active');
+    if (event && event.target) {
+        event.target.classList.add('active');
+    }
+
+    if (!window.allLeaves) return;
 
     if (status === 'all') {
         displayLeaves(window.allLeaves);
@@ -308,7 +311,7 @@ if (document.getElementById('leaveForm')) {
                 if (data.success) {
                     showMessage(data.message, 'success');
                     setTimeout(() => {
-                        window.location.href = '/Employee-Leave-Management-System/leave-status.html';
+                        window.location.href = 'leave-status.html';
                     }, 1500);
                 } else {
                     showMessage(data.message, 'error');
@@ -320,7 +323,6 @@ if (document.getElementById('leaveForm')) {
             });
     });
 
-    // Calculate days
     document.getElementById('fromDate').addEventListener('change', calculateDays);
     document.getElementById('toDate').addEventListener('change', calculateDays);
 }
@@ -409,6 +411,8 @@ function displayEmployees(employees) {
 
 // Search employees
 function searchEmployees() {
+    if (!window.allEmployees) return;
+
     const searchTerm = document.getElementById('searchEmployee').value.toLowerCase();
     const filterRole = document.getElementById('filterRole').value;
 
@@ -540,7 +544,7 @@ function displayAdminLeaves(leaves) {
             <td>${formatDate(leave.fromDate)}</td>
             <td>${formatDate(leave.toDate)}</td>
             <td>${leave.days}</td>
-            <td>${leave.reason?.substring(0, 30)}${leave.reason?.length > 30 ? '...' : ''}</td>
+            <td>${leave.reason ? leave.reason.substring(0, 30) + (leave.reason.length > 30 ? '...' : '') : '-'}</td>
             <td><span class="status-badge status-${leave.status.toLowerCase()}">${leave.status}</span></td>
             <td>${formatDate(leave.appliedOn)}</td>
             <td>
@@ -557,10 +561,14 @@ function displayAdminLeaves(leaves) {
 }
 
 // Filter admin leaves
-function filterAdminLeaves(status) {
+function filterAdminLeaves(status, event) {
     const btns = document.querySelectorAll('.filter-btn');
     btns.forEach(btn => btn.classList.remove('active'));
-    event.target.classList.add('active');
+    if (event && event.target) {
+        event.target.classList.add('active');
+    }
+
+    if (!window.allLeaves) return;
 
     if (status === 'all') {
         displayAdminLeaves(window.allLeaves);
@@ -572,9 +580,11 @@ function filterAdminLeaves(status) {
 
 // Search leaves
 function searchLeaves() {
+    if (!window.allLeaves) return;
+
     const searchTerm = document.getElementById('searchLeave').value.toLowerCase();
     const filtered = window.allLeaves.filter(leave =>
-        leave.employeeName?.toLowerCase().includes(searchTerm)
+        leave.employeeName && leave.employeeName.toLowerCase().includes(searchTerm)
     );
     displayAdminLeaves(filtered);
 }
@@ -613,16 +623,16 @@ function viewLeaveDetails(id) {
     const leave = window.allLeaves.find(l => l.id === id);
     if (!leave) return;
 
-    alert(`Leave Details:
-Employee: ${leave.employeeName}
-Type: ${leave.leaveType}
-From: ${formatDate(leave.fromDate)}
-To: ${formatDate(leave.toDate)}
-Days: ${leave.days}
-Reason: ${leave.reason}
-Status: ${leave.status}
-Applied: ${formatDate(leave.appliedOn)}
-Comments: ${leave.comments || 'No comments'}`);
+    alert('Leave Details:\n' +
+        'Employee: ' + leave.employeeName + '\n' +
+        'Type: ' + leave.leaveType + '\n' +
+        'From: ' + formatDate(leave.fromDate) + '\n' +
+        'To: ' + formatDate(leave.toDate) + '\n' +
+        'Days: ' + leave.days + '\n' +
+        'Reason: ' + leave.reason + '\n' +
+        'Status: ' + leave.status + '\n' +
+        'Applied: ' + formatDate(leave.appliedOn) + '\n' +
+        'Comments: ' + (leave.comments || 'No comments'));
 }
 
 // Leave action form handler
@@ -664,17 +674,18 @@ function logout() {
         .then(response => response.json())
         .then(data => {
             if (data.success) {
-                window.location.href = '/Employee-Leave-Management-System/login.html';
+                window.location.href = 'login.html';
             }
         })
         .catch(error => {
             console.error('Logout error:', error);
-            window.location.href = '/Employee-Leave-Management-System/login.html';
+            window.location.href = 'login.html';
         });
 }
 
 // Show message
-function showMessage(message, type, elementId = 'message') {
+function showMessage(message, type, elementId) {
+    elementId = elementId || 'message';
     const messageEl = document.getElementById(elementId);
     if (messageEl) {
         messageEl.textContent = message;

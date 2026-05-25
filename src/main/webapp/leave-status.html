@@ -4,17 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Leave Status - Leave Management System</title>
-    <link rel="stylesheet" href="/Employee-Leave-Management-System/css/leave.css">
+    <link rel="stylesheet" href="css/leave.css">
 </head>
 <body>
 <nav class="navbar">
     <div class="nav-brand">
-        <a href="/Employee-Leave-Management-System/dashboard.html">Leave Management System</a>
+        <a href="dashboard.html">Leave Management System</a>
     </div>
     <div class="nav-menu">
         <span id="userDisplay"></span>
-        <button onclick="location.href='/Employee-Leave-Management-System/dashboard.html'" class="btn-secondary">Dashboard</button>
-        <button onclick="location.href='/Employee-Leave-Management-System/apply-leave.html'" class="btn-primary">Apply Leave</button>
+        <button onclick="location.href='dashboard.html'" class="btn-secondary">Dashboard</button>
+        <button onclick="location.href='apply-leave.html'" class="btn-primary">Apply Leave</button>
         <button onclick="logout()" class="btn-logout">Logout</button>
     </div>
 </nav>
@@ -24,10 +24,10 @@
         <h2 class="page-title">My Leave Applications</h2>
 
         <div class="filter-section">
-            <button class="filter-btn active" onclick="filterLeaves('all')">All</button>
-            <button class="filter-btn" onclick="filterLeaves('PENDING')">Pending</button>
-            <button class="filter-btn" onclick="filterLeaves('APPROVED')">Approved</button>
-            <button class="filter-btn" onclick="filterLeaves('REJECTED')">Rejected</button>
+            <button class="filter-btn active" onclick="filterLeaves('all', event)">All</button>
+            <button class="filter-btn" onclick="filterLeaves('PENDING', event)">Pending</button>
+            <button class="filter-btn" onclick="filterLeaves('APPROVED', event)">Approved</button>
+            <button class="filter-btn" onclick="filterLeaves('REJECTED', event)">Rejected</button>
         </div>
 
         <div class="table-responsive">
@@ -55,6 +55,6 @@
     </div>
 </div>
 
-<script src="/Employee-Leave-Management-System/js/leave.js"></script>
+<script src="js/leave.js"></script>
 </body>
 </html>
